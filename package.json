@@ -1,32 +1,30 @@
 {
   "name": "the-occupant",
-  "version": "1.0.0",
-  "description": "An interactive psychological experience based on Franz Kafka's *The Metamorphosis* (1915). Created by **Ojas Srivastava**: [LinkedIn](https://www.linkedin.com/in/ojas-srivastava-246b24385) · [Instagram](https://www.instagram.com/sojaojass) · [GitHub](https://github.com/Ojey22)",
-  "main": "index.js",
+  "private": true,
+  "version": "2.0.0",
+  "description": "An interactive psychological experience based on Franz Kafka's The Metamorphosis.",
+  "author": "Ojas Srivastava",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "legacy": "vite --open /legacy/index.html"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "framer-motion": "^14.14.0",
-    "gsap": "^3.15.1",
-    "howler": "^2.2.4",
-    "lenis": "^1.3.30",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "^0.187.0"
+    "@gsap/react": "^2.1.1",
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "gsap": "^3.12.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.164.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "@vitejs/plugin-react": "^4.3.3",
+    "vite": "^5.4.10"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
