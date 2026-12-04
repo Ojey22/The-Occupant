@@ -1,0 +1,140 @@
+/* Heads-up display, log captions, the action button and chapter cards. */
+
+#hud, #cap, #act, #still, #mt, #subs, #inter {
+  -webkit-user-select:none;
+  user-select:none;
+}
+#hud {
+  position:fixed;
+  inset:0;
+  z-index:15;
+  pointer-events:none;
+  font:11px/1.4 var(--mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(185,182,175,.72);
+}
+#hud>* {
+  position:absolute;
+  margin:0;
+}
+#hudL {
+  left:var(--gx);
+  top:var(--gy);
+}
+#hudR {
+  right:var(--gx);
+  top:calc(var(--gy) - 13px);
+  display:flex;
+  gap:6px;
+  pointer-events:auto;
+}
+#hudR button {
+  min-height:44px;
+  padding:0 10px;
+  font:inherit;
+  letter-spacing:inherit;
+  text-transform:inherit;
+  color:inherit;
+}
+#hudR button:hover {
+  color:var(--paper);
+}
+#hudC {
+  left:var(--gx);
+  bottom:max(22px,env(safe-area-inset-bottom,0px));
+}
+#hudT {
+  right:var(--gx);
+  bottom:max(22px,env(safe-area-inset-bottom,0px));
+  font-variant-numeric:tabular-nums;
+}
+#hint {
+  left:50%;
+  bottom:max(22px,env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  color:var(--ash);
+  transition:opacity 1s;
+  white-space:nowrap;
+}
+#cap {
+  position:fixed;
+  left:var(--gx);
+  bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 52px);
+  z-index:16;
+  max-width:min(560px,80vw);
+  transition:opacity 1s,transform 1s;
+  pointer-events:none;
+}
+#cap.off {
+  opacity:0;
+  transform:translateY(8px);
+}
+#capH {
+  font:11px var(--mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin:0 0 10px;
+}
+#capB {
+  font:300 clamp(22px,2.5vw,34px)/1.16 var(--serif);
+  color:var(--paper);
+  margin:0;
+  text-wrap:balance;
+}
+#capN {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-top:14px;
+  pointer-events:auto;
+  font:11px var(--mono);
+  letter-spacing:.14em;
+  color:var(--ash);
+}
+#capN button {
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  color:var(--dust);
+  font-size:16px;
+}
+#capN button:hover {
+  color:var(--paper);
+}
+#act {
+  position:fixed;
+  right:var(--gx);
+  bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 52px);
+  z-index:30;
+  opacity:0;
+  transition:opacity 1.2s,transform .5s cubic-bezier(.3,.7,.2,1);
+}
+#act.in {
+  opacity:1;
+}
+#inter {
+  position:fixed;
+  inset:0;
+  z-index:17;
+  display:grid;
+  place-content:center;
+  text-align:center;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.6s;
+}
+#inter.in {
+  opacity:1;
+}
+#inter .mono {
+  color:var(--ash);
+}
+#inter .serif {
+  display:block;
+  font:italic 300 clamp(40px,7vw,96px)/1 var(--serif);
+  color:var(--paper);
+  margin-top:14px;
+}

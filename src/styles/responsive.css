@@ -1,0 +1,89 @@
+/* Phone layout and reduced motion. Imported last so it wins the cascade, as in the original. */
+
+@media (max-width:700px) {
+  #inv {
+    left:12px;
+    right:12px;
+    width:auto;
+    top:auto;
+    bottom:12px;
+    max-height:58svh;
+    transform:translateY(calc(100% + 30px));
+  }
+  #inv.open {
+    transform:none;
+  }
+  #doc {
+    left:12px;
+    right:12px;
+    width:auto;
+    top:auto;
+    bottom:12px;
+    max-height:70svh;
+    overflow:auto;
+    transform:translateY(40px);
+  }
+  #doc.open {
+    transform:none;
+  }
+  #cap {
+    bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 112px);
+  }
+  #act {
+    right:auto;
+    left:var(--gx);
+    bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 46px);
+  }
+  #hint {
+    display:none;
+  }
+  #corr {
+    top:auto;
+    bottom:120px;
+    right:var(--gx);
+  }
+  .rec-h, .rec-g, .decl {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .rec-h .r {
+    text-align:left;
+  }
+  #fields {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #fields dt {
+    border-bottom:0;
+    padding-bottom:0;
+  }
+  #recon {
+    font-size:12px;
+  }
+  #recon thead {
+    display:none;
+  }
+  #recon tr {
+    display:grid;
+    padding:10px 0;
+    border-bottom:1px solid rgba(5,5,5,.22);
+  }
+  #recon td {
+    border:0;
+    padding:3px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    text-align:right;
+  }
+  #recon td::before {
+    content:attr(data-l);
+    color:var(--char);
+    font-size:10px;
+    letter-spacing:.12em;
+    text-align:left;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #title h2 {
+    transition:opacity 2s;
+  }
+}

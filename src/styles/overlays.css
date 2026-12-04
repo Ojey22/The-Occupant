@@ -1,0 +1,88 @@
+/* Metamorphosis typography, corridor readout, toast and the "stay still" line. */
+
+#mt {
+  position:fixed;
+  left:var(--gx);
+  top:20vh;
+  z-index:16;
+  max-width:min(980px,88vw);
+  font:300 clamp(34px,5.8vw,88px)/1.04 var(--serif);
+  color:var(--paper);
+  letter-spacing:-.015em;
+  pointer-events:none;
+  transition:opacity 1.5s;
+}
+#mt .w {
+  display:inline-block;
+  white-space:nowrap;
+  margin-right:.24em;
+}
+#mt .l {
+  display:inline-block;
+  will-change:transform;
+}
+#mt .i {
+  font-style:italic;
+}
+#mt.fresh {
+  animation:mtin 1.6s both;
+}
+@keyframes mtin{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+#corr {
+  position:fixed;
+  right:var(--gx);
+  top:50%;
+  transform:translateY(-50%);
+  z-index:16;
+  font:11px/2 var(--mono);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--dust);
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+#corr b {
+  font-weight:500;
+  color:var(--paper);
+}
+#toast {
+  position:fixed;
+  left:50%;
+  top:calc(var(--gy) + 34px);
+  transform:translate(-50%,-8px);
+  z-index:22;
+  font:11px/1.6 var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  background:var(--paper);
+  color:var(--void);
+  padding:9px 14px;
+  opacity:0;
+  transition:opacity .8s,transform .8s;
+  max-width:90vw;
+  text-align:center;
+}
+#toast.in {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+#toast s {
+  opacity:.55;
+}
+#still {
+  position:fixed;
+  left:50%;
+  bottom:22vh;
+  transform:translateX(-50%);
+  z-index:16;
+  font:11px var(--mono);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--dust);
+  opacity:0;
+  transition:opacity 3s;
+  white-space:nowrap;
+}
+#still.in {
+  opacity:1;
+}

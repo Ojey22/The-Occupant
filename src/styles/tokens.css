@@ -1,0 +1,21 @@
+/* Design tokens. VOICE: a hushed experimental short film, then a cold municipal form.
+   IDEA: a residential inspection file that slowly forgets a person.
+   PICTURE: one lit 3D bedroom, seen first through a keyhole, filmed on worn monochrome stock.
+   COLOUR: void #050505, near #191919, charcoal #414141, ash #858585, dust #B9B6AF, paper #E8E5DD.
+   TYPE: Cormorant Garamond for literature, IBM Plex Mono for records, Inter Tight for interface.
+   LAYOUT: full-bleed scene; documents in the corners on a laptop, bottom sheets on a phone. */
+
+:root {
+  --void:#050505;
+  --near:#191919;
+  --char:#414141;
+  --ash:#858585;
+  --dust:#B9B6AF;
+  --paper:#E8E5DD;
+  color-scheme:dark;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --sans:'Inter Tight',system-ui,sans-serif;
+  --gx:max(5vw,16px,env(safe-area-inset-left,0px));
+  --gy:max(22px,env(safe-area-inset-top,0px));
+}

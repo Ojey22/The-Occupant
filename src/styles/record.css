@@ -1,0 +1,217 @@
+/* Chapter 06: the residential property record (Form 17-B). */
+
+#record {
+  position:fixed;
+  inset:0;
+  z-index:40;
+  overflow-y:auto;
+  color:var(--void);
+  background:var(--paper);
+}
+.rec {
+  max-width:1160px;
+  margin:0 auto;
+  padding:clamp(28px,5vw,72px) var(--gx) 90px;
+}
+.rec-h {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:24px;
+  align-items:end;
+  border-bottom:2px solid var(--void);
+  padding-bottom:18px;
+}
+.rec-h p {
+  margin:0;
+  color:var(--char);
+}
+.rec-h h2 {
+  font:400 clamp(38px,6vw,78px)/.95 var(--serif);
+  margin:12px 0 0;
+  letter-spacing:-.02em;
+}
+.rec-h .r {
+  text-align:right;
+  line-height:1.8;
+}
+.rec-g {
+  align-items:start;
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:clamp(24px,5vw,72px);
+  padding:28px 0 36px;
+  border-bottom:1px solid var(--void);
+}
+#fields {
+  display:grid;
+  grid-template-columns:minmax(150px,auto) 1fr;
+  align-content:start;
+  margin:0;
+  font:14px/1.5 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+#fields dt, #fields dd {
+  border-bottom:1px solid rgba(5,5,5,.22);
+  padding:13px 0;
+  margin:0;
+}
+#fields dt {
+  color:var(--char);
+  font-size:11px;
+  line-height:21px;
+  letter-spacing:.14em;
+  padding-right:18px;
+}
+#fields dd {
+  line-height:21px;
+}
+#fields dd {
+  min-height:48px;
+  position:relative;
+  font-weight:500;
+}
+#fields dd.blink::after {
+  content:"";
+  display:inline-block;
+  width:.6em;
+  height:1.1em;
+  background:var(--void);
+  vertical-align:-.18em;
+  margin-left:2px;
+  animation:bl 1s steps(1) infinite;
+}
+@keyframes bl{50%{opacity:0}}
+.rec-n {
+  display:grid;
+  align-content:start;
+  justify-items:start;
+  position:relative;
+}
+.rec-n .big {
+  font:300 clamp(140px,21vw,300px)/.82 var(--serif);
+  letter-spacing:-.04em;
+  font-variant-numeric:lining-nums;
+  font-feature-settings:'lnum' 1;
+}
+.rec-n .s {
+  color:var(--char);
+  margin:14px 0 0;
+}
+#stamp {
+  position:relative;
+  margin:44px 0 0 18px;
+  font:500 clamp(24px,3.2vw,38px)/1 var(--mono);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  border:4px solid var(--void);
+  padding:10px 16px;
+  transform:rotate(-9deg) scale(1.6);
+  opacity:0;
+  transition:transform .18s cubic-bezier(.5,0,.75,0),opacity .18s;
+  -webkit-mask-image:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,rgba(0,0,0,.72) 3px 4px);
+  mask-image:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,rgba(0,0,0,.72) 3px 4px);
+}
+#stamp.on {
+  transform:rotate(-9deg) scale(1);
+  opacity:.88;
+}
+.rec h3 {
+  margin:34px 0 12px;
+  color:var(--char);
+}
+.scroll {
+  overflow-x:auto;
+}
+#recon {
+  width:100%;
+  border-collapse:collapse;
+  font:12.5px/1.45 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+#recon th {
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--char);
+  text-align:left;
+  font-weight:400;
+  padding:8px 14px 8px 0;
+  border-bottom:2px solid var(--void);
+}
+#recon td {
+  padding:12px 14px 12px 0;
+  border-bottom:1px solid rgba(5,5,5,.22);
+  vertical-align:top;
+  opacity:0;
+  transition:opacity .5s;
+}
+#recon tr.in td {
+  opacity:1;
+}
+#recon td.old {
+  text-decoration:line-through;
+  color:var(--char);
+}
+#recon td.fin {
+  font-weight:500;
+}
+.decl {
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:clamp(24px,5vw,72px);
+  margin-top:44px;
+  padding-top:28px;
+  border-top:2px solid var(--void);
+  align-items:end;
+  opacity:0;
+  transition:opacity 1.4s;
+}
+.decl.in {
+  opacity:1;
+}
+.decl p {
+  font:400 clamp(20px,2.1vw,26px)/1.35 var(--serif);
+  margin:0;
+}
+.decl .sig {
+  border-bottom:1px solid var(--void);
+  position:relative;
+  height:120px;
+}
+.decl .sig .s {
+  position:absolute;
+  left:0;
+  bottom:-24px;
+  color:var(--char);
+}
+.decl svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.decl path {
+  fill:none;
+  stroke:var(--void);
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-dasharray:900;
+  stroke-dashoffset:900;
+  transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1);
+}
+.decl.signed path {
+  stroke-dashoffset:0;
+}
+#sign {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:var(--void);
+  color:var(--paper);
+  border-color:var(--void);
+}
+#sign:hover {
+  background:var(--char);
+}

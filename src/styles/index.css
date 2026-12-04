@@ -1,0 +1,15 @@
+/* Stylesheet entry. Order matters: it mirrors the original single-file cascade. */
+@import './tokens.css';
+@import './base.css';
+@import './intro.css';
+@import './credits.css';
+@import './hud.css';
+@import './documents.css';
+@import './door.css';
+@import './overlays.css';
+@import './effects.css';
+@import './record.css';
+@import './epilogue.css';
+@import './cursor.css';
+@import './failure.css';
+@import './responsive.css';

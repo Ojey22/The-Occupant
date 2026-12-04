@@ -1,0 +1,50 @@
+/* Epilogue. */
+
+#epi {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:var(--void);
+  display:grid;
+  align-content:center;
+  justify-items:start;
+  padding:var(--gy) var(--gx);
+  opacity:0;
+  transition:opacity 2.4s;
+}
+#epi.in {
+  opacity:1;
+}
+#epi .l {
+  font:300 clamp(24px,3.2vw,42px)/1.22 var(--serif);
+  color:var(--paper);
+  max-width:28ch;
+  margin:0 0 26px;
+  opacity:0;
+  transition:opacity 2.6s;
+}
+#epi .l.in {
+  opacity:1;
+}
+#epi .tag {
+  font:12px/1.8 var(--mono);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--dust);
+  margin:20px 0 6px;
+  opacity:0;
+  transition:opacity 2.6s;
+}
+#epi .tag.in {
+  opacity:1;
+}
+#epi .meta {
+  font:11.5px var(--mono);
+  color:var(--ash);
+  margin:0 0 28px;
+  opacity:0;
+  transition:opacity 2s;
+}
+#epi .meta.in {
+  opacity:1;
+}

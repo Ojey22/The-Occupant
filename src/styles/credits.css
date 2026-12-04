@@ -1,0 +1,23 @@
+/* Creator credit links (gate and epilogue). */
+
+#epi .credits {
+  font:11.5px/1.8 var(--mono);
+  color:var(--ash);
+  margin:-14px 0 28px;
+  opacity:0;
+  transition:opacity 2s;
+}
+#epi .credits.in {
+  opacity:1;
+}
+#gateCred a, #epi .credits a {
+  color:var(--dust);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  display:inline-block;
+  padding:6px 0;
+}
+#gateCred a:hover, #epi .credits a:hover {
+  color:var(--paper);
+}

@@ -1,0 +1,81 @@
+/* Chapter 03: listening hotspots on the door and subtitles. */
+
+#hot {
+  position:fixed;
+  inset:0;
+  z-index:16;
+  pointer-events:none;
+}
+#hot button {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  pointer-events:auto;
+  display:grid;
+  justify-items:center;
+  gap:8px;
+  opacity:0;
+  transition:opacity 1.2s;
+}
+#hot.in button {
+  opacity:1;
+}
+#hot button i {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid rgba(232,229,221,.6);
+  display:block;
+  position:relative;
+}
+#hot button i::after {
+  content:"";
+  position:absolute;
+  inset:14px;
+  border-radius:50%;
+  background:var(--paper);
+}
+#hot button span {
+  font:10.5px var(--mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--paper);
+  background:rgba(5,5,5,.6);
+  padding:3px 7px;
+  white-space:nowrap;
+}
+#hot button.done i {
+  opacity:.35;
+}
+#hot button:hover i {
+  background:rgba(232,229,221,.15);
+}
+#subs {
+  position:fixed;
+  left:50%;
+  bottom:16vh;
+  transform:translateX(-50%);
+  z-index:20;
+  width:min(760px,88vw);
+  text-align:center;
+  pointer-events:none;
+  transition:opacity .6s;
+}
+#subs p {
+  margin:0;
+}
+#subs .who {
+  font:10.5px var(--mono);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-bottom:8px;
+}
+#subs .say {
+  font:italic 400 clamp(20px,2.4vw,30px)/1.25 var(--serif);
+  color:var(--paper);
+  text-shadow:0 0 18px #000;
+}
+#subs .lost {
+  color:#8e2335;
+  text-shadow:0 0 14px rgba(120,22,40,.55),0 0 2px rgba(80,10,20,.6);
+}
